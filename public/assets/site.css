@@ -159,6 +159,9 @@ b { font-weight: 700; }
   font-style: normal;
   background: linear-gradient(100deg, var(--frost) 10%, var(--sun) 55%, var(--coral) 90%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* The tight letter-spacing pulls the box in past the last glyph, and the
+     gradient only paints inside the box, so give it room without moving text. */
+  padding-right: .12em; margin-right: -.12em;
 }
 .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--muted); max-width: 34em; margin-bottom: 28px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
@@ -220,7 +223,7 @@ b { font-weight: 700; }
 .btn-ink:hover { box-shadow: 8px 9px 0 var(--ink); }
 .btn-ink:active { box-shadow: 3px 3px 0 var(--ink); }
 .sheet {
-  margin: 0; padding: 14px 14px 12px; background: var(--sheet);
+  margin: 0; padding: 14px; background: var(--sheet);
   border: 2px solid var(--ink-red); outline: 1px solid var(--ink-red); outline-offset: -8px;
   box-shadow: 10px 12px 0 rgba(42, 36, 28, .18); transform: rotate(1.2deg);
 }
